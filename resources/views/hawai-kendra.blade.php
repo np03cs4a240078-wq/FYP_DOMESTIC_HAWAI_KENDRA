@@ -26,14 +26,6 @@
     $openAuth = $errors->any();
   @endphp
 
-  <!-- Top Strip -->
-  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-      <span><i class="fa-solid fa-plane-up text-sky-400 mr-1"></i> Nepal Domestic Flight Portal (MySQL Connected)</span>
-      <span>Fares: <strong>NPR 6,000 – 10,000</strong> (Distance-Based)</span>
-    </div>
-  </div>
-
   <!-- Navbar -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
@@ -43,7 +35,6 @@
         </div>
         <div>
           <span class="text-xl font-extrabold tracking-tight text-slate-900">Domestic <span class="text-red-600">Hawai Kendra</span></span>
-          <p class="text-[11px] text-slate-500 -mt-1">Sasto-Style Domestic Flight Search</p>
         </div>
       </div>
 
@@ -276,10 +267,6 @@
     </section>
 
   </main>
-
-  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
-    {{ $appName }} • Laravel + MySQL Landing & Auth
-  </footer>
 
   <script>
     function swapCities() {
