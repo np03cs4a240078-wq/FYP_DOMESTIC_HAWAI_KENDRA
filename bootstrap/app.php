@@ -12,7 +12,19 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
+        ]);
+
+        // Guests who open an /admin page go to the admin login, everyone else to the home page.
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => $request->is('admin', 'admin/*') ? route('admin.login') : route('flights.index'),
+        );
+
+        // Signed-in users who open a guest-only page (like the admin login).
+        $middleware->redirectUsersTo(
+            fn (Request $request) => $request->user()?->isAdmin() ? route('admin.dashboard') : route('flights.index'),
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

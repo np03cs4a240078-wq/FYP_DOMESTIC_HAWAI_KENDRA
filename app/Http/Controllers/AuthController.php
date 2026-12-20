@@ -33,6 +33,11 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        if (Auth::user()->isAdmin()) {
+            return redirect()->route('admin.dashboard')
+                ->with('status', 'Welcome back, '.Auth::user()->name.'!');
+        }
+
         return redirect()->route('flights.index')
             ->with('status', 'Welcome back, '.Auth::user()->name.'!');
     }
