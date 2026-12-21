@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Signed-in users who open a guest-only page (like the admin login).
         $middleware->redirectUsersTo(
-            fn (Request $request) => $request->user()?->isAdmin() ? route('admin.dashboard') : route('flights.index'),
+            fn (Request $request) => $request->user()?->isAdmin() ? route('admin.dashboard') : route('dashboard'),
         );
     })
     ->withExceptions(function (Exceptions $exceptions): void {

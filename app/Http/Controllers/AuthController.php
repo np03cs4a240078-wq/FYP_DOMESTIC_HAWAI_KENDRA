@@ -19,7 +19,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('flights.index')
+        return redirect()->intended(route('dashboard'))
             ->with('status', 'Registered and logged in as '.$user->name.'.');
     }
 
@@ -38,7 +38,8 @@ class AuthController extends Controller
                 ->with('status', 'Welcome back, '.Auth::user()->name.'!');
         }
 
-        return redirect()->route('flights.index')
+        // Passengers go to their dashboard, or back to the page they were trying to open (like booking a flight).
+        return redirect()->intended(route('dashboard'))
             ->with('status', 'Welcome back, '.Auth::user()->name.'!');
     }
 
